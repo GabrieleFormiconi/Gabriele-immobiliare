@@ -353,6 +353,7 @@ body.lock{overflow:hidden}
 .pd-body{display:grid;grid-template-columns:1fr 360px;gap:6vw;margin-top:64px;align-items:start}
 .pd-body h2{font-family:var(--serif);font-weight:400;font-size:30px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:24px}
 .pd-body h2:not(:first-child){margin-top:64px}
+.pd-desc+.pd-desc{margin-top:16px}
 .pd-desc{font-size:16px;line-height:1.85;color:#555;font-weight:300}
 .pd-body .tabs{margin-bottom:16px}
 .pd-body .ba{width:100%;max-width:620px;aspect-ratio:4/3}
@@ -812,7 +813,9 @@ const CONFIG = {
       stato: "Venduto",
       mq: 68,
       giorni: 60,
-      descrizione: "Un appartamento datato, con pareti fucsia e arancioni, mobili in stile classico e infissi ormai vecchi, ma con una pianta luminosa e un balcone di 17 mq affacciato sul verde: un immobile individuato per il suo potenziale di valorizzazione e ripensato attraverso un intervento mirato sugli spazi, sulle finiture e sul posizionamento finale.",
+      descrizione: "Ho trovato questo appartamento in un annuncio online pubblicato da un’agenzia, in vendita da circa un mese. Le foto non aiutavano: pareti fucsia e arancioni, mobili in stile classico, infissi ormai datati. Ma dietro l’arredamento c’era quello che contava davvero: spazi ben sfruttati nonostante la metratura contenuta e un balcone di 17 m² affacciato sul verde.\n\nIl prezzo richiesto era di 160.000 €. Il venditore aveva fretta di vendere e abbiamo chiuso a 145.000 €.\n\nL’idea iniziale non era rivenderlo, ma trasformarlo in una casa vacanze. Ho seguito personalmente tutto il progetto: dai render, pur non avendone mai fatto uno prima, alla scelta e al montaggio dei mobili. All’impresa ho affidato il rifacimento del bagno e la tinteggiatura delle pareti.\n\nA pochi minuti dall’aeroporto di Fiumicino, l’appartamento era occupato quasi ogni giorno. Gli ospiti si fermavano una o due notti, quindi era un continuo di check-in e check-out: circa 70 recensioni, con una media di 9,2.\n\nQuando ho deciso di venderlo sono arrivate subito proposte a 170.000 e 175.000 €. L’agente immobiliare mi consigliava di accettare: secondo lui l’immobile non valeva di più. Ho aspettato. Dopo un paio di mesi è arrivata l’offerta a 200.000 €, da un signore che lavorava in aeroporto e cercava proprio una casa a pochi minuti dal lavoro.",
+      // cosa rifaresti diversamente / imprevisti (lascia "" per non mostrarlo)
+      lezioni: "Durante i lavori non è andato storto nulla. Con il senno di poi, però, qualcosa la farei diversamente. Dedicherei più tempo a confrontare i prezzi degli arredi: ho scelto materiali semplici, perché la casa era pensata per l’affitto e non per la vendita, ma su alcuni pezzi, come il divano, ho speso molto. Era bellissimo, ma non so se lo rifarei. E ridipingerei di bianco gli infissi delle porte, scegliendo per la cucina un colore più moderno.",
       acquisto: 145000,
       lavori: 6000,
       costi: 8800,
@@ -1042,7 +1045,7 @@ function openProject(i) {
   <div class="pd-body">
     <div>
       <h2>Descrizione</h2>
-      <p class="pd-desc">${p.descrizione}</p>
+      ${String(p.descrizione || "").split(/\n\n+/).map(t => `<p class="pd-desc">${t}</p>`).join("")}
       <h2>Prima e dopo</h2>
       <div class="tabs">${rooms.map((r,k)=>`<button class="${k?'':'on'}" data-r="${r}">${r}</button>`).join("")}</div>
       <div class="ba">
@@ -1053,6 +1056,7 @@ function openProject(i) {
       </div>
       <h2>I numeri dell'operazione</h2>
       <div class="fin">${fin}</div>
+      ${p.lezioni ? `<h2>Cosa rifarei diversamente</h2>${String(p.lezioni).split(/\n\n+/).map(t => `<p class="pd-desc">${t}</p>`).join("")}` : ""}
     </div>
     <aside class="side">
       <small>Hai un immobile simile?</small>
