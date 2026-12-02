@@ -205,14 +205,22 @@ section{position:relative}
 
 /* ---------- chi sono ---------- */
 .about{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:start}
-.about h2{font-size:clamp(42px,4.4vw,72px);margin:44px 0 48px}
+.about h2{font-size:clamp(36px,3.5vw,58px);margin:44px 0 44px}
 .about p.lead{font-size:20px;font-weight:300;line-height:2;color:var(--grey);max-width:34ch}
-.about .link-line{margin-top:64px}
+.about .link-line{margin-top:56px}
+.story{max-width:58ch}
+.story p{font-size:17px;font-weight:300;line-height:1.85;color:#555;margin-bottom:16px}
+.story p.lead{font-size:20px;line-height:1.8;color:var(--ink);max-width:none}
+.story h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2vw,30px);margin:48px 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+.story blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(20px,1.6vw,24px);line-height:1.5;color:var(--ink);border-left:2px solid #b08d57;padding:4px 0 4px 22px;margin:28px 0}
+.story a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.story .manifesto{margin-top:36px;font-family:var(--serif);font-size:clamp(20px,1.7vw,26px);line-height:1.6;color:var(--ink)}
+.story .manifesto em{color:#b08d57}
 .stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:24px;margin-top:72px;padding-top:56px;border-top:1px solid var(--line)}
 .stat{padding:0}
 .stat b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.4vw,44px);line-height:1;white-space:nowrap}
 .stat span{display:block;margin-top:16px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--grey)}
-.about-media{position:relative;margin-top:40px}
+.about-media{position:sticky;top:120px;margin-top:40px}
 .about-media .frame{aspect-ratio:4/5;background:#222}
 .about-media .frame .ph{width:100%;height:100%;background:linear-gradient(160deg,#2c2620,#0f0d0b);display:grid;place-items:center}
 .about-media img{width:100%;height:100%;object-fit:cover}
@@ -481,6 +489,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   header.solid{background:#fff}
   .about,.proc-grid,.hf-grid,.project,.project:nth-of-type(even){grid-template-columns:1fr}
   .project:nth-of-type(even) .pj-media{order:0}
+  .about-media{position:relative;top:auto}
+  .story p{font-size:16px}
   .about-media .since{left:20px;bottom:-40px;padding:28px 32px}
   .svc{grid-template-columns:44px 1fr 48px;gap:10px 18px;padding:28px 0}
   .svc .ic{display:none}.svc p{grid-column:2/4}.svc .arr{width:48px;height:48px;grid-row:1;grid-column:3}
@@ -562,9 +572,35 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   <div class="wrap about">
     <div>
       <div class="eyebrow rv">Chi sono</div>
-      <h2 class="h-xl rv rv-d1">Acquisto e trasformo<br><span class="soft">immobili con un obiettivo preciso.</span></h2>
-      <p class="lead rv rv-d2">Seguo ogni operazione in prima persona: analisi del mercato, definizione del budget, coordinamento della ristrutturazione e posizionamento finale. Ogni scelta è guidata dai numeri, con un unico obiettivo: aumentare il valore dell'immobile.</p>
-      <a href="#metodo" class="link-line rv rv-d3">Scopri il metodo <span>→</span></a>
+      <h2 class="h-xl rv rv-d1">Il valore non si trova.<br><span class="soft">Si costruisce.</span></h2>
+      <div class="story">
+        <p class="lead rv">Sono Gabriele Formiconi e ho 24 anni. Dal lunedì al venerdì, dalle 9 alle 18, lavoro in un’azienda informatica, dove mi occupo di strategia e pianificazione.</p>
+        <p class="rv">Il resto del mio tempo lo dedico agli immobili: compro case che il mercato ha smesso di guardare e le riporto al valore che meritano.</p>
+
+        <h3 class="rv">Tutto è nato per caso</h3>
+        <p class="rv">Era il 2024 e avevo 22 anni. Non avevo un patrimonio familiare da cui partire, né un socio finanziatore. Avevo un contratto di lavoro, che mi ha permesso di ottenere un mutuo, e la voglia di costruire qualcosa di mio.</p>
+        <p class="rv">Con quel mutuo ho comprato un appartamento a Fiumicino, a pochi minuti dall’aeroporto, per farne una casa vacanze. Pareti fucsia, infissi originali e mobili d’altri tempi.</p>
+        <p class="rv">L’ho ristrutturato e, finiti i lavori, ho iniziato ad affittarlo. Funzionava bene.</p>
+        <p class="rv">Dopo un anno, quasi per gioco, ho deciso di metterlo in vendita a un prezzo molto più alto di quello che avevo pagato, senza alcuna fretta di vendere.</p>
+        <p class="rv">L’agente immobiliare a cui ho dato il mandato mi ha guardato come se fossi pazzo: secondo lui, a quel prezzo non l’avrei venduto mai.</p>
+        <p class="rv">Sono arrivate le prime proposte e, alla fine, l’ho venduto esattamente alla cifra che avevo stabilito.</p>
+        <blockquote class="rv">È stato lì che ho capito una cosa: il prezzo di un immobile non racconta sempre il suo reale potenziale.</blockquote>
+        <p class="rv">Quello che era nato come un esperimento è diventato un progetto imprenditoriale.</p>
+
+        <h3 class="rv">Come lavoro oggi</h3>
+        <p class="rv">Sopralluoghi in pausa pranzo, telefonate con le imprese dopo le 18, preventivi e numeri analizzati la sera.</p>
+        <p class="rv">Prima di fare un’offerta, studio i costi di acquisizione, gli interventi necessari, le tempistiche, i rischi e il possibile prezzo di rivendita.</p>
+        <p class="rv">Non si tratta semplicemente di comprare a poco e vendere a tanto, ma di capire dove e come sia possibile creare valore.</p>
+        <p class="rv">Ho scelto, inoltre, di fare una cosa che nel mio settore fanno in pochi: pubblicare tutto.</p>
+        <p class="rv">Nella sezione <a href="#progetti">Progetti</a> trovi ogni operazione con i suoi numeri reali: prezzo d’acquisto, costi dei lavori, imprevisti e margine finale.</p>
+        <p class="rv">Racconto anche gli errori e le difficoltà, perché credo che la credibilità si costruisca con i fatti, non con le promesse.</p>
+
+        <h3 class="rv">Il prossimo passo</h3>
+        <p class="rv">Il mio obiettivo è costruire una società immobiliare specializzata nell’acquisizione, nella riqualificazione e nel frazionamento di immobili a Roma e provincia, fino ad arrivare, negli anni, a sviluppare progetti immobiliari propri.</p>
+        <p class="rv">Non ho la pretesa di sapere già tutto. Ho ancora molto da imparare, ma so dove voglio arrivare.</p>
+        <p class="manifesto rv">Non vendo corsi.<br>Non prometto rendimenti.<br>Compro, ristrutturo, rivendo e racconto com’è andata.<br><em>Un immobile alla volta.</em></p>
+      </div>
+      <a href="#metodo" class="link-line rv">Scopri il metodo <span>→</span></a>
       <div class="stats">
         <div class="stat rv"><b id="stProj">0</b><span>Immobili venduti</span></div>
         <div class="stat rv rv-d1"><b id="stBuy">0</b><span>Aumento medio di valore</span></div>
