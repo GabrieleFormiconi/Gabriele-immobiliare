@@ -213,6 +213,9 @@ section{position:relative}
 .story p.lead{font-size:20px;line-height:1.8;color:var(--ink);max-width:none}
 .story h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2vw,30px);margin:48px 0 18px;padding-top:28px;border-top:1px solid var(--line)}
 .story blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(20px,1.6vw,24px);line-height:1.5;color:var(--ink);border-left:2px solid #b08d57;padding:4px 0 4px 22px;margin:28px 0}
+.story-fig{margin:32px 0}
+.story-fig img{width:100%;max-width:420px;aspect-ratio:3/4;object-fit:cover;display:block}
+.story-fig figcaption{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-top:12px}
 .story a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .story .manifesto{margin-top:36px;font-family:var(--serif);font-size:clamp(20px,1.7vw,26px);line-height:1.6;color:var(--ink)}
 .story .manifesto em{color:#b08d57}
@@ -614,6 +617,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         <h3 class="rv">Tutto è nato per caso</h3>
         <p class="rv">Era il 2024 e avevo 22 anni. Non avevo un patrimonio familiare da cui partire, né un socio finanziatore. Avevo solo un contratto di lavoro, che mi ha permesso di ottenere un mutuo, e la voglia di costruire qualcosa di mio.</p>
         <p class="rv">Così ho comprato il mio primo appartamento a Fiumicino, a pochi minuti dall’aeroporto, con l’idea di trasformarlo in una casa vacanze. Pareti fucsia e arancioni, mobili d’altri tempi: non esattamente la casa che tutti avrebbero voluto comprare.</p>
+        <figure class="story-fig rv"><img src="img/chi-sono/primo-cantiere-2024.jpg" alt="Gabriele monta i mobili in cantiere, aprile 2024" loading="lazy"><figcaption>6 aprile 2024, ore 21:32. Montaggio mobili dopo il lavoro.</figcaption></figure>
         <p class="rv">L’ho ristrutturato e, una volta terminati i lavori, ho iniziato ad affittarlo. Funzionava bene, tanto che non avevo alcun motivo per venderlo. Eppure, dopo un anno, quasi per gioco, ho deciso di metterlo sul mercato a un prezzo molto più alto di quello che avevo pagato.</p>
         <p class="rv">L’agente immobiliare a cui ho affidato il mandato mi ha guardato come se fossi pazzo: secondo lui, a quel prezzo non l’avrei mai venduto. Poco dopo sono arrivate le prime proposte e, alla fine, l’ho venduto esattamente alla cifra che avevo stabilito.</p>
         <blockquote class="rv">È stato lì che ho iniziato a guardare il mercato immobiliare con occhi diversi.</blockquote>
@@ -788,7 +792,7 @@ const CONFIG = {
   heroVideo: "https://videos.pexels.com/video-files/29947195/12852219_2560_1440_30fps.mp4",
   heroImage: "https://images.pexels.com/videos/29947195/central-rome-citta-del-vaticano-classic-italy-daybreak-29947195.jpeg?auto=compress&w=1920",  // mostrata mentre il video carica
   // Foto "Chi sono" (Unsplash, gratuita): Roma vista dall'alto
-  aboutImage: "https://images.unsplash.com/photo-1578764102474-8cae1f4c498e?auto=format&fit=crop&w=1400&q=80",
+  aboutImage: "img/chi-sono/gabriele-cantiere.jpg",
   // Foto della card "Prossima operazione" (Unsplash, gratuita)
   prossimoImage: "https://images.unsplash.com/photo-1740446249553-cf3e46de206f?auto=format&fit=crop&w=1400&q=80",
   contatti: {
@@ -900,7 +904,7 @@ else if (CONFIG.heroVideo) {
   tryPlay();
   ["touchstart", "scroll", "click"].forEach(ev => addEventListener(ev, function once() { if (v.paused) tryPlay(); removeEventListener(ev, once); }, { passive: true }));
 }
-tryImg(CONFIG.aboutImage, s => { $("#aboutImg").innerHTML = `<img src="${s}" alt="Vista di Roma dall'alto" loading="lazy">`; });
+tryImg(CONFIG.aboutImage, s => { $("#aboutImg").innerHTML = `<img src="${s}" alt="Gabriele Formiconi in cantiere" loading="lazy">`; });
 
 /* contatti */
 const c = CONFIG.contatti;
