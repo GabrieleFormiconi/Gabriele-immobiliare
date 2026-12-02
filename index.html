@@ -1012,9 +1012,8 @@ function openProject(i) {
   const photos = [
     ...rooms.flatMap(r => [{ src: p.stanze[r][1], cap: r + " — dopo" },
       ...Object.entries(p.altreFoto || {}).filter(([c]) => /dopo/i.test(c) && c.startsWith(r)).map(([cap, src]) => ({ src, cap }))]),
-    ...rooms.flatMap(r => [{ src: p.stanze[r][0], cap: r + " — prima" },
-      ...Object.entries(p.altreFoto || {}).filter(([c]) => !/dopo/i.test(c) && c.startsWith(r)).map(([cap, src]) => ({ src, cap }))]),
-    ...Object.entries(p.altreFoto || {}).filter(([c]) => !rooms.some(r => c.startsWith(r))).map(([cap, src]) => ({ src, cap }))
+    // le foto "prima" restano solo nello slider prima/dopo
+    ...Object.entries(p.altreFoto || {}).filter(([c]) => /dopo/i.test(c) && !rooms.some(r => c.startsWith(r))).map(([cap, src]) => ({ src, cap }))
   ].filter(f => f.src);
   const g = photos.slice(0, 5);
   const gal = g.map((f, k) => `<button data-k="${k}">${imgOrPh(f.src, f.cap)}${k === 4 ? `<span class="all">Tutte le foto (${photos.length})</span>` : ""}</button>`).join("");
