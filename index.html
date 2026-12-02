@@ -295,7 +295,7 @@ section{position:relative}
 .card .loc{font-size:16px;color:rgba(255,255,255,.75)}
 .card .go{position:absolute;top:30px;right:30px;z-index:2;width:50px;height:50px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-size:16px;opacity:0;transform:scale(.6) rotate(-45deg);transition:.6s var(--ease)}
 .card:hover .go{opacity:1;transform:none}
-.card.soon{cursor:default;background:#0f0f0f;border:1px solid #222}
+.card.soon{cursor:pointer;background:#0f0f0f;border:1px solid #222}
 .card.soon::after{display:none}
 .card.soon .txt{transform:none}
 .card.soon .cat{color:#777}.card.soon .loc{color:#666}
@@ -386,6 +386,36 @@ body.lock{overflow:hidden}
 .guar b{font-family:var(--serif);font-weight:400;font-size:22px}
 .guar small{font-size:14px;line-height:1.6;color:var(--grey);max-width:26ch}
 
+/* ---------- progetto in corso ---------- */
+.live{background:var(--paper);border-top:1px solid var(--line)}
+.live-grid{display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:start}
+.live .eyebrow::before{display:none}
+.live-dot{width:9px;height:9px;border-radius:50%;background:#b08d57;display:inline-block;animation:pulseG 2s infinite}
+@keyframes pulseG{0%{box-shadow:0 0 0 0 rgba(176,141,87,.55)}100%{box-shadow:0 0 0 14px rgba(176,141,87,0)}}
+.live h2{font-size:clamp(36px,3.6vw,58px);margin:26px 0 12px}
+.live-zona{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--grey)}
+.live-desc{font-size:17px;line-height:1.85;color:#555;font-weight:300;margin:28px 0 36px;max-width:52ch}
+.live-steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-bottom:36px}
+.live-steps li{padding:18px 10px 0 0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#aaa;position:relative}
+.live-steps li::before{content:"";position:absolute;top:-1px;left:0;right:0;height:2px;background:transparent}
+.live-steps li b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:0;color:#ccc;margin-bottom:6px}
+.live-steps li.done b,.live-steps li.now b{color:var(--ink)}
+.live-steps li.done,.live-steps li.now{color:var(--ink)}
+.live-steps li.done::before{background:var(--ink)}
+.live-steps li.now::before{background:#b08d57}
+.live-cerco ul{list-style:none;border-top:1px solid var(--line);margin-bottom:36px}
+.live-cerco li{padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;display:flex;gap:14px}
+.live-cerco li::before{content:"—";color:#b08d57}
+.live-cerco small,.live-fin small{display:block;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--grey);margin-bottom:12px}
+.live-fin{margin-bottom:36px}
+.live-fin:empty{display:none}
+.live-media{position:sticky;top:120px}
+.live-media .main{aspect-ratio:4/5;overflow:hidden;background:#1c1916;position:relative}
+.live-media .main img{width:100%;height:100%;object-fit:cover}
+.live-media .tag{position:absolute;left:20px;bottom:20px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;letter-spacing:.28em;text-transform:uppercase;padding:9px 14px;backdrop-filter:blur(6px)}
+.live-media .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.live-media .thumbs img{aspect-ratio:1;object-fit:cover;width:100%;cursor:pointer}
+
 /* ---------- processo ---------- */
 .process{background:var(--black);color:#fff}
 .process .eyebrow{color:#8a8a8a}
@@ -428,8 +458,9 @@ body.lock{overflow:hidden}
 /* ---------- contatti ---------- */
 .contact{background:var(--black);color:#fff;overflow:hidden}
 .contact .eyebrow{color:#8a8a8a}
-.contact h2{font-size:clamp(48px,6vw,110px);margin:32px 0 56px}
+.contact h2{font-size:clamp(42px,4.6vw,84px);margin:32px 0 56px}
 .contact h2 em{color:#6d6d6d;font-style:italic}
+.c-sub{font-family:var(--serif);font-style:italic;font-size:clamp(20px,1.8vw,28px);color:#9a9a9a;margin:-36px 0 48px}
 .c-wrap{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start}
 .c-grid{display:grid;grid-template-columns:1fr;border-top:1px solid var(--line-dark)}
 .c-grid a{border-bottom:1px solid var(--line-dark)}
@@ -466,6 +497,7 @@ body.lock{overflow:hidden}
 .marquee div{display:inline-block;font-family:var(--serif);font-size:clamp(60px,9vw,160px);color:transparent;-webkit-text-stroke:1px #333;animation:marq 40s linear infinite}
 @keyframes marq{to{transform:translateX(-50%)}}
 footer{background:var(--black);color:#6a6a6a;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+footer a{color:inherit;text-decoration:none}footer a:hover{color:#fff}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:40px 0;border-top:1px solid var(--line-dark)}
 
 /* ---------- mobile ---------- */
@@ -510,6 +542,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   .pd-body{grid-template-columns:1fr}.side{position:static}
   .pd-price{text-align:left}
   .pf-grid{grid-template-columns:1fr;margin-top:60px}
+  .live-grid{grid-template-columns:1fr;gap:40px}.live-media{position:static;order:-1}.live-media .main{aspect-ratio:4/3}
+  .live-steps li b{font-size:18px}.live-steps li{font-size:9.5px;letter-spacing:.12em}
   .guar{grid-template-columns:1fr}.guar>div+div{border-left:0;border-top:1px solid var(--line)}
   .card .txt{left:24px;right:24px;bottom:24px}
   .mbar .wrap{height:64px}.mlogo{display:none}.modal .close{width:44px;height:44px}
@@ -536,8 +570,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   <div class="wrap nav">
     <a href="#top" class="logo" aria-label="Gabriele Formiconi — Home"><span class="gf">G<i></i>F</span><span class="sep"></span><span class="nm">GABRIELE<br>FORMICONI</span></a>
     <nav class="menu" id="menu">
+      <a href="#chi-sono">Chi sono</a>
       <a href="#progetti">Progetti</a>
-      <a href="#servizi">Servizi</a>
       <a href="#metodo">Metodo</a>
       <a href="#contatti">Contatti</a>
     </nav>
@@ -560,7 +594,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     <p class="fade" style="transition-delay:.8s">Individuo immobili ad alto potenziale a Roma e provincia e li riqualifico, dalla valutazione dell'opportunità alla vendita o messa a reddito.</p>
     <div class="actions fade" style="transition-delay:1s">
       <a href="#progetti" class="btn btn-solid">Scopri i progetti</a>
-      <a href="#contatti" class="btn btn-ghost">Parliamo del tuo immobile</a>
+      <a href="#contatti" class="btn btn-ghost" data-ogg="Proporre un immobile">Proponi un immobile</a>
     </div>
   </div>
   <div class="hero-foot">ROMA E PROVINCIA</div>
@@ -568,7 +602,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 </section>
 
 <!-- ================= CHI SONO ================= -->
-<section class="pad">
+<section class="pad" id="chi-sono">
   <div class="wrap about">
     <div>
       <div class="eyebrow rv">Chi sono</div>
@@ -611,42 +645,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   </div>
 </section>
 
-<!-- ================= SERVIZI ================= -->
-<section class="pad" id="servizi" style="padding-top:0">
-  <div class="wrap">
-    <div class="services-head">
-      <div class="eyebrow rv">Cosa posso fare per te</div>
-      <h2 class="h-xl rv rv-d1">Dall'opportunità<br><span class="soft">all'immobile valorizzato</span></h2>
-    </div>
-    <div class="svc-list">
-      <div class="svc rv">
-        <span class="n">01</span>
-        <span class="ic"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 20V8l8-5 8 5v12M8 20v-6h6v6"/></svg></span>
-        <h3>Valorizzazione immobiliare</h3>
-        <p>Acquisto, ristrutturazione e riposizionamento sul mercato.</p>
-        <span class="arr">→</span>
-        <div class="more">Analisi dell'opportunità, definizione dell'intervento e coordinamento della ristrutturazione, con un obiettivo preciso: aumentare il valore dell'immobile e riposizionarlo sul mercato.</div>
-      </div>
-      <div class="svc rv">
-        <span class="n">02</span>
-        <span class="ic"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 17l6-6 4 4 8-8M14 7h6v6"/></svg></span>
-        <h3>Gestione affitti brevi</h3>
-        <p>Trasforma il tuo immobile in una fonte di reddito.</p>
-        <span class="arr">→</span>
-        <div class="more">Gestione operativa dell'immobile, dagli annunci alle prenotazioni fino al coordinamento di check-in, pulizie e attività quotidiane su Airbnb e Booking.</div>
-      </div>
-      <div class="svc rv">
-        <span class="n">03</span>
-        <span class="ic"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="11" cy="11" r="9"/><path d="M14.5 7.5l-2 5-5 2 2-5z"/></svg></span>
-        <h3>Scouting per investitori</h3>
-        <p>Ricerca e analisi di opportunità a Roma e provincia.</p>
-        <span class="arr">→</span>
-        <div class="more">Ricerca e analisi preliminare di opportunità immobiliari sulla base di prezzo, zona, costi e potenziale di valorizzazione. Le attività di mediazione e compravendita vengono svolte attraverso professionisti abilitati.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ================= PORTFOLIO ================= -->
 <section class="pad" id="progetti" style="padding-top:0">
   <div class="wrap">
@@ -661,21 +659,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   </div>
 </section>
 
-<!-- ================= INVESTI CON ME ================= -->
-<section class="invest" id="investi">
-  <div class="wrap">
-    <div class="eyebrow rv">Investi con me</div>
-    <h2 class="h-xl rv rv-d1">Il tuo primo flipping,<br><em>fatto bene.</em></h2>
-    <p class="rv rv-d2">Vuoi investire nel mattone ma non sai da dove partire? Ti affianco in ogni fase, dalla scelta dell'immobile alla vendita, con lo stesso metodo che uso per le mie operazioni.</p>
-    <div class="guar rv rv-d3">
-      <div><span><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 18V8l7-5 7 5v10M8 18v-5h4v5"/></svg></span><b>Compri a tuo nome</b><small>L'immobile è intestato a te, dal rogito alla vendita.</small></div>
-      <div><span><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="5" width="16" height="11" rx="1"/><path d="M2 9h16M6 13h3"/></svg></span><b>I soldi non passano da me</b><small>Paghi direttamente venditore, impresa e professionisti.</small></div>
-      <div><span><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M10 2l6 3v5c0 4-3 7-6 8-3-1-6-4-6-8V5z"/><path d="M7 10l2 2 4-4"/></svg></span><b>Professionisti abilitati</b><small>Notaio, tecnico e impresa qualificati in ogni fase.</small></div>
+<!-- ================= PROGETTO IN CORSO ================= -->
+<section class="pad live" id="in-corso">
+  <div class="wrap live-grid">
+    <div>
+      <div class="eyebrow rv"><span class="live-dot"></span>Progetto in corso</div>
+      <h2 class="h-xl rv rv-d1" id="lvTitle"></h2>
+      <div class="live-zona rv rv-d1" id="lvZona"></div>
+      <p class="live-desc rv rv-d2" id="lvDesc"></p>
+      <ol class="live-steps rv rv-d2" id="lvSteps"></ol>
+      <div class="live-cerco rv rv-d3" id="lvCerco"></div>
+      <div class="fin live-fin rv rv-d3" id="lvBudget"></div>
+      <a href="#contatti" class="btn btn-dark rv rv-d3" data-ogg="Proporre un immobile" id="lvCta">Proponi un immobile <span>→</span></a>
     </div>
-    <div class="actions rv rv-d3">
-      <a href="#contatti" class="btn btn-dark" data-ogg="Voglio fare un'operazione di flipping">Voglio investire <span>→</span></a>
-      <a href="#metodo" class="link-line">Scopri il metodo <span>→</span></a>
-    </div>
+    <div class="live-media rv" id="lvMedia"></div>
   </div>
 </section>
 
@@ -741,11 +738,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     <div class="c-wrap">
       <div>
         <div class="eyebrow rv">Contatti</div>
-        <h2 class="h-xl rv rv-d1">Parliamo del<br><em>tuo immobile.</em></h2>
+        <h2 class="h-xl rv rv-d1">Hai un immobile<br><em>da proporre?</em></h2>
+        <p class="c-sub rv rv-d1">O vuoi solo fare due chiacchiere.</p>
         <div class="c-grid rv rv-d2" id="cgrid"></div>
       </div>
       <form class="cform rv rv-d2" id="cform" novalidate>
-        <h3>Richiedi informazioni</h3>
+        <h3>Scrivimi</h3>
         <div class="row">
           <label>Nome<input name="nome" placeholder="Il tuo nome" required></label>
           <label>Cognome<input name="cognome" placeholder="Il tuo cognome" required></label>
@@ -757,17 +755,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         <label>Oggetto
           <select name="oggetto" required>
             <option value="" disabled selected>Seleziona un oggetto</option>
-            <option>Voglio fare un'operazione di flipping</option>
-            <option>Vendere o valorizzare il mio immobile</option>
-            <option>Ristrutturazione e valorizzazione</option>
-            <option>Gestione affitti brevi</option>
-            <option>Scouting per investitori</option>
-            <option>Informazioni su un progetto</option>
+            <option>Proporre un immobile</option>
+            <option>Collaborazione (agenti, imprese)</option>
+            <option>Stampa</option>
             <option>Altro</option>
           </select>
         </label>
-        <label>Messaggio<textarea name="messaggio" rows="4" placeholder="Come posso aiutarti?" required></textarea></label>
-        <label class="chk"><input type="checkbox" name="privacy" required> <span>Ho preso visione della <a href="#" id="privLink">Privacy Policy</a> *</span></label>
+        <label>Messaggio<textarea name="messaggio" rows="4" placeholder="Raccontami in breve: zona, metratura, situazione dell'immobile o motivo del contatto" required></textarea></label>
+        <label class="chk"><input type="checkbox" name="privacy" required> <span>Ho preso visione della <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> *</span></label>
         <input type="text" name="_honey" style="display:none">
         <button class="send" type="submit"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 1L7 9M15 1l-5 14-3-6-6-3z"/></svg> Invia richiesta</button>
         <p class="fmsg" id="fmsg"></p>
@@ -778,18 +773,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 </section>
 <div class="modal" id="modal" aria-hidden="true"><div class="mbar"><div class="wrap"><button class="back" id="mBack"><span>←</span> Torna ai progetti</button><span class="mlogo"><span class="gf">G<i></i>F</span></span><button class="close" id="mClose" aria-label="Chiudi">✕</button></div></div><div class="wrap inner" id="mBody"></div></div>
 <div class="lb" id="lb"><button class="x" id="lbX">✕</button><button class="pv" id="lbP">←</button><img id="lbImg" alt=""><button class="nx" id="lbN">→</button><div class="cap" id="lbCap"></div></div>
-<div class="priv" id="priv"><div>
-  <h4>Privacy Policy</h4>
-  <p><b>Titolare del trattamento:</b> Gabriele Formiconi — <span id="privMail"></span>.</p>
-  <p><b>Dati raccolti:</b> nome, cognome, email, telefono e contenuto del messaggio inviati tramite il modulo di contatto.</p>
-  <p><b>Finalità:</b> rispondere alla tua richiesta di informazioni. I dati non vengono usati per marketing né ceduti a terzi.</p>
-  <p><b>Base giuridica:</b> misure precontrattuali adottate su tua richiesta (art. 6.1.b GDPR).</p>
-  <p><b>Conservazione:</b> per il tempo necessario a gestire la richiesta e comunque non oltre 24 mesi.</p>
-  <p><b>Strumenti:</b> l'invio del modulo avviene tramite il servizio FormSubmit, che inoltra il messaggio via email.</p>
-  <p><b>Diritti:</b> puoi chiedere in qualsiasi momento accesso, rettifica o cancellazione dei tuoi dati scrivendo all'indirizzo sopra, e proporre reclamo al Garante Privacy.</p>
-  <button class="btn btn-dark" id="privClose">Chiudi</button>
-</div></div>
-<footer><div class="wrap"><span>© <span id="yr"></span> Gabriele Formiconi</span><span>Roma, Italia</span></div></footer>
+<footer><div class="wrap"><span>© <span id="yr"></span> Gabriele Formiconi</span><a href="/privacy.html">Privacy Policy</a><span>Roma, Italia</span></div></footer>
 
 <script>
 /* =========================================================
@@ -866,8 +850,26 @@ const CONFIG = {
       }
     }
   ],
-  // card "prossimo progetto" (metti false per toglierla)
-  prossimo: { titolo: "Prossima operazione", zona: "Roma e provincia", testo: "In selezione" }
+  // card "prossimo progetto" nel portfolio: rimanda alla sezione Progetto in corso (metti false per toglierla)
+  prossimo: { titolo: "Progetto in corso", zona: "Roma e provincia" },
+
+  /* PROGETTO IN CORSO — aggiornalo man mano che l'operazione va avanti
+     stato: "ricerca" | "acquisto" | "cantiere" | "vendita"
+     budget: inserisci i numeri quando li vuoi pubblicare (null = non mostrato)
+     foto: elenco di percorsi, es. ["img/in-corso/1.jpg", "img/in-corso/2.jpg"] */
+  inCorso: {
+    titolo: "Operazione n. 3",
+    zona: "Roma e provincia",
+    stato: "ricerca",
+    descrizione: "Sto cercando il prossimo immobile da riqualificare. Qui racconto l’operazione mentre succede: dalla ricerca all’acquisto, dal cantiere alla vendita, con foto e budget aggiornati passo dopo passo.",
+    cerco: [
+      "Appartamento da ristrutturare, anche molto datato",
+      "Zone: Ostia, Infernetto, Axa, Parco Leonardo, Torrino e limitrofe",
+      "Anche tagli grandi con possibilità di frazionamento"
+    ],
+    budget: { acquisto: null, lavori: null, costi: null, venditaStimata: null },
+    foto: []
+  }
 };
 /* ========================================================= */
 
@@ -909,9 +911,6 @@ $("#cgrid").innerHTML = `
 
 /* modulo contatti (FormSubmit: nessun server necessario) */
 const form = $("#cform"), fmsg = $("#fmsg");
-$("#privMail").textContent = CONFIG.contatti.email;
-$("#privLink").onclick = e => { e.preventDefault(); $("#priv").classList.add("open"); };
-$("#privClose").onclick = () => $("#priv").classList.remove("open");
 form.addEventListener("submit", async e => {
   e.preventDefault();
   let ok = true;
@@ -933,8 +932,8 @@ form.addEventListener("submit", async e => {
 $$("[data-ogg]").forEach(a => a.addEventListener("click", () => { form.oggetto.value = a.dataset.ogg; }));
 function askAbout(title) {
   closeProject();
-  form.oggetto.value = "Informazioni su un progetto";
-  form.messaggio.value = `Ciao Gabriele, ho visto il progetto ${title} e vorrei maggiori informazioni.`;
+  form.oggetto.value = "Proporre un immobile";
+  form.messaggio.value = `Ciao Gabriele, ho visto il progetto ${title} e ho un immobile simile da proporti.`;
   setTimeout(() => $("#contatti").scrollIntoView({ behavior: "smooth" }), 300);
 }
 
@@ -971,9 +970,32 @@ let cards = P.map((p, i) => `
   </button>`).join("");
 if (CONFIG.prossimo && P.length % 3) {
   const n = CONFIG.prossimo;
-  cards += `<div class="card soon rv rv-d2">${CONFIG.prossimoImage ? `<div class="cover"><img src="${CONFIG.prossimoImage}" alt="Roma al tramonto" loading="lazy" style="opacity:.45" onerror="this.remove()"></div>` : ""}<span class="pulse" style="z-index:2"></span><div class="txt"><div class="cat">${n.testo}</div><h3>${n.titolo}</h3><div class="loc">${n.zona}</div></div></div>`;
+  const lvCover = (CONFIG.inCorso && CONFIG.inCorso.foto && CONFIG.inCorso.foto[0]) || CONFIG.prossimoImage;
+  const lvLabel = { ricerca: "In ricerca", acquisto: "In acquisto", cantiere: "Cantiere aperto", vendita: "In vendita" }[(CONFIG.inCorso || {}).stato] || "In corso";
+  cards += `<a href="#in-corso" class="card soon rv rv-d2">${lvCover ? `<div class="cover"><img src="${vsrc(lvCover)}" alt="Progetto in corso" loading="lazy" style="opacity:.45" onerror="this.remove()"></div>` : ""}<span class="pulse" style="z-index:2"></span><span class="go">↓</span><div class="txt"><div class="cat">${lvLabel}</div><h3>${n.titolo}</h3><div class="loc">${n.zona}</div></div></a>`;
 }
 $("#projects").innerHTML = cards;
+
+/* progetto in corso */
+(function () {
+  const L = CONFIG.inCorso, sec = $("#in-corso");
+  if (!L) { sec.remove(); return; }
+  const fasi = [["ricerca", "Ricerca"], ["acquisto", "Acquisto"], ["cantiere", "Cantiere"], ["vendita", "Vendita"]];
+  const cur = Math.max(0, fasi.findIndex(f => f[0] === L.stato));
+  $("#lvTitle").textContent = L.titolo;
+  $("#lvZona").textContent = L.zona;
+  $("#lvDesc").textContent = L.descrizione;
+  $("#lvSteps").innerHTML = fasi.map((f, i) => `<li class="${i < cur ? "done" : i === cur ? "now" : ""}"><b>${String(i + 1).padStart(2, "0")}</b>${f[1]}</li>`).join("");
+  $("#lvCerco").innerHTML = (L.cerco && L.cerco.length && cur === 0) ? `<small>Cosa sto cercando</small><ul>${L.cerco.map(c => `<li>${c}</li>`).join("")}</ul>` : "";
+  const B = L.budget || {}, rows = [["Prezzo di acquisto", B.acquisto], ["Ristrutturazione", B.lavori], ["Costi dell'operazione", B.costi], ["Valore di rivendita stimato", B.venditaStimata]].filter(r => typeof r[1] === "number");
+  $("#lvBudget").innerHTML = rows.length ? `<small>Budget</small>` + rows.map((r, i) => `<div class="${i === rows.length - 1 && r[0].startsWith("Valore") ? "tot" : ""}"><span>${r[0]}</span><span>${eur(r[1])}</span></div>`).join("") : "";
+  if (cur > 0) $("#lvCta").innerHTML = "Hai un immobile simile? Proponimelo <span>→</span>";
+  const foto = (L.foto || []).filter(Boolean);
+  const main = foto[0] || CONFIG.prossimoImage;
+  $("#lvMedia").innerHTML = `<div class="main">${main ? `<img id="lvMain" src="${vsrc(main)}" alt="${L.titolo}" loading="lazy" onerror="this.remove()">` : ""}<span class="tag">${foto.length ? fasi[cur][1] : "Foto in arrivo"}</span></div>` +
+    (foto.length > 1 ? `<div class="thumbs">${foto.slice(0, 8).map(f => `<img src="${vsrc(f)}" alt="" loading="lazy">`).join("")}</div>` : "");
+  $$("#lvMedia .thumbs img").forEach(t => t.onclick = () => { $("#lvMain").src = t.src; });
+})();
 if (P.length <= 3) $("#allBtn").style.display = "none";
 $("#allBtn").onclick = () => { $("#projects").classList.add("all"); $("#allBtn").style.display = "none"; };
 
@@ -1029,9 +1051,9 @@ function openProject(i) {
     </div>
     <aside class="side">
       <small>Hai un immobile simile?</small>
-      <a class="btn" href="#contatti" id="askBtn">Richiedi informazioni</a>
+      <a class="btn" href="#contatti" id="askBtn">Proponimelo</a>
       <div class="nm">Gabriele Formiconi</div>
-      <a class="ln" href="https://wa.me/${c.whatsapp}?text=${encodeURIComponent("Ciao Gabriele, ho visto il progetto " + p.titolo + " e vorrei maggiori informazioni.")}" target="_blank" rel="noopener">WhatsApp →</a>
+      <a class="ln" href="https://wa.me/${c.whatsapp}?text=${encodeURIComponent("Ciao Gabriele, ho visto il progetto " + p.titolo + " e ho un immobile simile da proporti.")}" target="_blank" rel="noopener">WhatsApp →</a>
       <a class="ln" href="tel:${c.telefono.replace(/\s/g,'')}">${c.telefono}</a>
       <a class="ln" href="mailto:${c.email}">${c.email}</a>
     </aside>
